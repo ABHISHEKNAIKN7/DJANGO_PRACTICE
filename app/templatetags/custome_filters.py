@@ -28,3 +28,8 @@ def adding(value, arg):
 def replace(value, args):
     old, new = args.split(",")
     return value.replace(old, new)
+
+
+@register.filter
+def even_odd(value, arg):
+    return value % arg ==0

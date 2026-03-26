@@ -22,5 +22,10 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('views/',views.index),
     path('sample/',views.sample),
-    path('sum_of_two/<int:a>/<int:b>/',views.sum_of_two)
+    path('sum_of_two/<int:a>/<int:b>/',views.sum_of_two),
+    path('greater_then/<int:n>/',views.greater_then),
+    path('lower_case/<str:n>/',views.lower_case),
+    path('even_odd/<int:n>/',views.even_odd),
+    path('vowel/<str:ch>/',views.vowel),
+    path('length_of_number/<int:num>/',views.length_of_number),
 ]

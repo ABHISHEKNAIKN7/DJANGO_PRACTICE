@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    {% if num >= 0 and num <= 9 %} <h1>{{ num }} has 1 digit</h1>
+
+        {% elif num >= 10 and num <= 99 %} <h1>{{ num }} has 2 digits</h1>
+
+            {% elif num >= 100 and num <= 999 %} <h1>{{ num }} has 3 digits</h1>
+
+                {% else %}
+                <h1>{{ num }} is more than 3 digits</h1>
+                {% endif %}
+
+
+
+</body>
+
+
+
+</html>

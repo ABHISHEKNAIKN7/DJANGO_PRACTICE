@@ -71,3 +71,32 @@ def sum_of_two(request,a,b):
 }
     return render(request,'sample1.html',context)
 
+def greater_then(request, n):
+    context={'n':n}
+    return render(request,'sample4.html',context)
+
+def lower_case(request,n):
+    context={
+        'n':n
+    }
+    return render(request,'sample5.html',context)
+
+def even_odd(request,n):
+    context={
+        'n':n
+    }
+    return render(request,'sample6.html',context)
+
+def vowel(request,ch):
+    context={
+        'ch':ch
+    }
+    return render(request,'sample2.html',context)
+
+
+
+def length_of_number(request,num):
+    context={
+        'num':num
+    }
+    return render(request,'sample3.html',context)
