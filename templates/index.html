@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #e6e6fa;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            padding: 15px 30px;
+            background: white;
+            border-bottom: 2px solid #ccc;
+        }
+
+        .logo {
+            height: 70px;
+            margin-right: 20px;
+        }
+
+        .nav-text h1 {
+            font-size: 24px;
+        }
+
+        .nav-text h3 {
+            font-weight: normal;
+            font-size: 16px;
+        }
+
+        .nav-text h4 {
+            font-size: 14px;
+            color: gray;
+        }
+
+        .main {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .left {
+            width: 48%;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .right {
+            width: 48%;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .title {
+            background: #f0f0f0;
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+
+        .content-img {
+            float: left;
+            margin-right: 15px;
+            margin-bottom: 10px;
+            width: 200px;
+            border-radius: 8px;
+        }
+
+        .right .content-img {
+            float: none;
+            display: block;
+            margin: 0 auto 10px;
+        }
+
+        p {
+            text-align: justify;
+            line-height: 1.6;
+        }
+
+        iframe {
+            display: block;
+            margin: 20px auto;
+        }
+
+        /* .fa-solid {
+            color: rgb(255, 255, 255);
+        } */
+
+        h5 {
+            margin-bottom: 5px;
+            height: 20px;
+            width: 20px;
+        }
+
+        .form {
+            /* border: 2px solid black; */
+            height: 40px;
+            width: 700px;
+            margin-left: 25px;
+        }
+
+        .button {
+            /* border: 2px solid black; */
+            height: 40px;
+            width: 100px;
+            margin-left: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="nav">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIDzg5erNgeybuyR30vwWKjSGOKDRjysxvTLaNLDdBGcySbs2M64i9P0nOi9wHE4FBOdcSrzDnQD9SyuFBCFpf9ke7IlxwaCfJlQtq9mHn&s=10"
+            alt="logo" class="logo">
+
+        <div class="nav-text">
+            <h1>Welcome to Wikipedia</h1>
+            <h3>The free encyclopedia that anyone can edit</h3>
+            <h4>282,288 active editors · 7,157,065 articles in English</h4>
+        </div>
+        <form class="formm">
+            <input class="form" type="text" placeholder="search wikipedia " id="he">
+            <button class="button" id="he-button">SEARCH</button>
+
+        </form>
+        <!-- <h1>🔍</h1> -->
+        <i class="fa-solid fa-magnifying-glass"></i>
+    </div>
+
+    <div class="main">
+
+        <div class="left">
+            <div class="title">
+                <h2>From today's featured article</h2>
+            </div>
+
+            <img src="https://upload.wikimedia.org/wikipedia/en/thumb/8/8e/Maikel_Garcia_home_run%21%21_%2852794698258%29_%284-3_crop%29.jpg/330px-Maikel_Garcia_home_run%21%21_%2852794698258%29_%284-3_crop%29.jpg"
+                alt="article image" class="content-img">
+
+
+
+            <p>
+                {{para}}
+            </p>
+        </div>
+
+        <div class="right">
+            <div class="title">
+                <h2>In the news</h2>
+            </div>
+
+            <!-- <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Indian_Communist_Party_flag_%281987%29.svg/330px-Indian_Communist_Party_flag_%281987%29.svg.png"
+                alt="news image" class="content-img"> -->
+            <iframe width="560" height="315" margin-left="50px"
+                src="https://www.youtube.com/embed/Yvayd82tQ5o?si=O29PgydFMrjZP_yb" title="YouTube video player"
+                frameborder="0" allow="autoplay;" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+            </iframe>
+
+            <p>
+                {{para1}}
+
+            </p>
+        </div>
+
+        <div class="left">
+            <div class="title">
+                <h2>featured article</h2>
+            </div>
+
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Dan_Balan_%28cropped%29.jpg/250px-Dan_Balan_%28cropped%29.jpg"
+                alt="article image" class="content-img">
+
+            <p>
+                {{para2}}
+            </p>
+        </div>
+
+        <div class="right">
+            <div class="title">
+                <h2>Did you know ...</h2>
+            </div>
+
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/1er_Meeting_International_d%27Education_Physique_F%C3%A9minine_de_Sports_Athl%C3%A9tiques_1921.jpg/330px-1er_Meeting_International_d%27Education_Physique_F%C3%A9minine_de_Sports_Athl%C3%A9tiques_1921.jpg"
+                alt="news image" class="content-img">
+            <!-- {{image1}} -->
+            <p>
+                {{para4}}
+            </p>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

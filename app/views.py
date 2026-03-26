@@ -1,0 +1,73 @@
+from django.shortcuts import render
+
+# Create your views here.
+
+def index(request):
+    context ={
+      "para":"""Despre tine" (Romanian for 'About You') is a dance-pop song by the Moldovan band O-Zone,/n
+                released in 2002. Written and produced by Dan Balan, it was part of their album DiscO-Zone.
+                The song gained international recognition after the success of "Dragostea din tei".
+                It topped charts in Romania and Norway and received multiple awards including Best Song
+                at the MTV Romania Music Awards. Lorem ipsum dolor sit amet consectetur adipisicing elit. Suscipit
+                cupiditate quis a voluptatibus voluptas cumque necessitatibus veritatis modi, odit sequi labore magni
+                vitae quaerat odio voluptates doloremque ullam? Nobis aliquid consequuntur impedit possimus nesciunt
+                numquam modi amet necessitatibus illo similique quasi consectetur consequatur molestias, mollitia
+                accusamus. Cupiditate totam sunt facilis laboriosam tempore accusamus exercitationem, alias quibusdam
+                tempora? Et nostrum perferendis asperiores quidem! Placeat animi nihil dolorum tempora quisquam itaque
+                iusto adipisci rerum, esse non reiciendis recusandae quos vitae quasi labore quae iste nulla temporibus.
+                Nisi ea illo maxime numquam nemo, totam quaerat corporis, quam nostrum impedit dolor ab veritatis odit.
+            """,
+        "para1":""" Major global events are shaping the world today. From technology advancements
+                to international relations, daily updates bring new developments across industries.
+                Stay tuned for the latest verified news and updates from around the globe.
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Eligendi minima velit rerum nostrum magnam
+                temporibus nobis explicabo dolore doloremque ab, a saepe officiis, deleniti quis?""",
+
+            "para2":""" 'Despre tine' (Romanian for 'About You') is a dance-pop song by the Moldovan band O-Zone,
+                released in 2002. Written and produced by Dan Balan, it was part of their album DiscO-Zone.
+                The song gained international recognition after the success of "Dragostea din tei".
+                It topped charts in Romania and Norway and received multiple awards including Best Song
+                at the MTV Romania Music Awards. Lorem ipsum dolor sit amet consectetur adipisicing elit. Suscipit
+                cupiditate quis a voluptatibus voluptas cumque necessitatibus veritatis modi, odit sequi labore magni
+                vitae quaerat odio voluptates doloremque ullam? Nobis aliquid consequuntur impedit possimus nesciunt
+                numquam modi amet necessitatibus illo similique quasi consectetur consequatur molestias, mollitia
+                accusamus. Cupiditate totam sunt facilis laboriosam tempore accusamus exercitationem, alias quibusdam
+                tempora? Et nostrum perferendis asperiores quidem! Placeat animi nihil dolorum tempora quisquam itaque
+                iusto adipisci rerum, esse non reiciendis recusandae quos vitae quasi labore quae iste nulla temporibus.
+                Nisi ea illo maxime numquam nemo, totam quaerat corporis, quam nostrum impedit dolor ab veritatis odit.""",
+
+            "para4":"""Major global events are shaping the world today. From technology advancements
+                to international relations, daily updates bring new developments across industries.
+                Stay tuned for the latest verified news and updates from around the globe.""",
+
+
+        #    "image1": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/1er_Meeting_International_d%27Education_Physique_F%C3%A9minine_de_Sports_Athl%C3%A9tiques_1921.jpg"
+   
+
+    }
+    return render(request,'index.html',context)
+
+
+def sample(request):
+    context ={
+"name":"virat",
+"team":"RCB",
+  "num": [10, 20, 30, 40],
+    "student" : {
+    "name": "Abhishek",
+    "age": 22,
+    "marks": "90"
+          }
+}
+    return render(request,'sample.html',context)
+
+
+def sum_of_two(request,a,b):
+    context ={
+        'a':a,
+        'b' :b,
+        'c':a+b
+        
+}
+    return render(request,'sample1.html',context)
+
