@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table,
+        tr,
+        th,
+        td {
+            border: 2px solid rgb(73, 2, 38);
+            background-color: navajowhite;
+        }
+    </style>
+</head>
+
+<body>
+    <table>
+        <tr>
+            <th>slno</th>
+            <th>Empno</th>
+            <th>Ename</th>
+            <th>Job</th>
+        </tr>
+
+        {% for employee in employees %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{employee.empno}}</td>
+            <td>{{employee.ename}}</td>
+            <td>{{employee.job}}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+
+</html>

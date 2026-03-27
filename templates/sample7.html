@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+
+
+    {% load custome_filters %}
+
+    {% if year|divisibleby:4 %}
+    {% if year|divisibleby:100 %}
+    {% if year|divisibleby:400 %}
+    <h1>{{ year }} is a Leap Year</h1>
+    {% else %}
+    <h1>{{ year }} is Not a Leap Year</h1>
+    {% endif %}
+    {% else %}
+    <h1>{{ year }} is a leap year</h1>
+    {% endif %}
+    {% else %}
+    <h1>{{year}} is not leap year</h1>
+    {% endif %}
+</body>
+
+</html>

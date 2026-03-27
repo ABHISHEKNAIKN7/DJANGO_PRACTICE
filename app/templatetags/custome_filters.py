@@ -33,3 +33,8 @@ def replace(value, args):
 @register.filter
 def even_odd(value, arg):
     return value % arg ==0
+
+
+@register.filter
+def Divisibleby(year, arg):
+    return year % arg ==0

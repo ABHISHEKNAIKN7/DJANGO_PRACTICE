@@ -28,4 +28,8 @@ urlpatterns = [
     path('even_odd/<int:n>/',views.even_odd),
     path('vowel/<str:ch>/',views.vowel),
     path('length_of_number/<int:num>/',views.length_of_number),
+    path('leap_year/<int:year>/',views.leap_year),
+    path('string/<str:str>/',views.string),
+    path('employees/',views.employee),
+
 ]

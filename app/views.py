@@ -100,3 +100,77 @@ def length_of_number(request,num):
         'num':num
     }
     return render(request,'sample3.html',context)
+
+
+def leap_year(request,year):
+    context={
+        'year':year
+    }
+    return render(request,'sample7.html',context)
+
+
+def string(request,str):
+    context={
+        'str':str
+    }
+    return render(request,'sample8.html',context)
+
+def employee(request):
+    emp_data=[
+        {
+        'empno' : 100,
+        'ename' : 'Hello',
+        'job' : 'SE'
+
+    },
+    {
+        'empno' : 101,
+        'ename' : 'Hello',
+        'job' : 'SE'
+
+    },
+    {
+        'empno' : 102,
+        'ename' : 'Hello',
+        'job' : 'SE'
+
+    },
+    {
+        'empno' : 103,
+        'ename' : 'Hello',
+        'job' : 'SE'
+
+    },
+    {
+        'empno' : 104,
+        'ename' : 'Hello',
+        'job' : 'SE'
+
+    },
+    {
+        'empno' : 105,
+        'ename' : 'Hello',
+        'job' : 'SE'
+
+    },
+    {
+        'empno' : 106,
+        'ename' : 'Hello',
+        'job' : 'SE'
+
+    },
+    {
+        'empno' : 107,
+        'ename' : 'Hello',
+        'job' : 'SE'
+
+    },
+    {
+        'empno' : 108,
+        'ename' : 'Hello',
+        'job' : 'SE'
+
+    },
+    ]
+    context = {'employees' : emp_data}
+    return render(request, 'employees.html', context)
