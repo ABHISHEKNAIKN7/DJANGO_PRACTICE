@@ -1,14 +1,102 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Employee Details</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-top: 20px;
+        }
+
+        table {
+            margin: 30px auto;
+            border-collapse: collapse;
+            width: 80%;
+            background: white;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        tr:hover {
+            background-color: #ddd;
+        }
+
+        .developer {
+            color: green;
+            font-weight: bold;
+        }
+
+        .manager {
+            color: orange;
+            font-weight: bold;
+        }
+
+        .tester {
+            color: purple;
+        }
+    </style>
 </head>
 
 <body>
 
-</body>
+    <h1>Employee Details</h1>
 
+    <table>
+        <tr>
+            <th>S.No</th>
+            <th>Emp No</th>
+            <th>Name</th>
+            <th>Job</th>
+        </tr>
+
+        {% for emp in employees %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ emp.empno }}</td>
+            <td>{{ emp.ename }}</td>
+
+            {% if emp.job == "Developer" %}
+                <td class="developer">{{ emp.job }}</td>
+
+            {% elif emp.job == "Manager" %}
+                <td class="manager">{{ emp.job }}</td>
+
+            {% elif emp.job == "Tester" %}
+                <td class="tester">{{ emp.job }}</td>
+
+            {% else %}
+                <td>{{ emp.job }}</td>
+            {% endif %}
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="4">No Employee Data Available</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
 </html>

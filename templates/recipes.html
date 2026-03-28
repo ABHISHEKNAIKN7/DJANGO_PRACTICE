@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f8f9fb;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, #ff2222, #ef5c5c);
+            padding: 20px;
+            text-align: center;
+            /* display: flex; */
+            /* justify-content: ; */
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* CONTAINER */
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 30px;
+        }
+
+        /* CARD */
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        /* IMAGE */
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        /* BODY */
+        .card-body {
+            padding: 15px;
+        }
+
+        .title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .info {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 10px;
+        }
+
+        .rating {
+            color: #ff2222;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        /* TAGS */
+        .tags {
+            margin-top: 8px;
+        }
+
+        .tag {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 11px;
+            margin: 2px;
+            display: inline-block;
+        }
+
+        /* BUTTON */
+        .btn {
+            margin-top: 10px;
+            display: block;
+            text-align: center;
+            padding: 8px;
+            border-radius: 8px;
+            background: #ff2222;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #ff2222;
+        }
+        /* .navbar{
+            display: flex;
+            justify-content: center;
+        } */
+
+        /* EMPTY */
+        .empty {
+            text-align: center;
+            font-size: 20px;
+            color: #999;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+<h1>ZOMATO</h1>
+    </header>
+
+    <div class="container">
+
+        {% for recipe in recipes %}
+        <div class="card">
+
+            <img src="{{ recipe.image }}" alt="{{ recipe.name }}">
+
+            <div class="card-body">
+
+                <div class="title">{{ recipe.name }}</div>
+
+                <div class="info">
+                    {{ recipe.cuisine }} • {{ recipe.difficulty }}
+                </div>
+
+                <div class="rating">
+                    RATING : {{ recipe.rating }} ({{ recipe.reviewCount }})
+                </div>
+
+                <div class="meta">
+                    <span>CALORIES : {{ recipe.caloriesPerServing }} cal</span>
+                    <span>TIME : {{ recipe.prepTimeMinutes }} min</span>
+                </div>
+
+                <!-- Tags -->
+                <div class="tags">
+                    {% for tag in recipe.tags %}
+                    <span class="tag">{{ tag }}</span>
+                    {% endfor %}
+                </div>
+
+                <a href="#" class="btn">View Recipe</a>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+        <div class="empty">No recipes available </div>
+        {% endfor %}
+
+    </div>
+
+
+</body>
+
+</html>

@@ -117,60 +117,82 @@ def string(request,str):
 
 def employee(request):
     emp_data=[
-        {
-        'empno' : 100,
-        'ename' : 'Hello',
-        'job' : 'SE'
 
-    },
-    {
-        'empno' : 101,
-        'ename' : 'Hello',
-        'job' : 'SE'
-
-    },
-    {
-        'empno' : 102,
-        'ename' : 'Hello',
-        'job' : 'SE'
-
-    },
-    {
-        'empno' : 103,
-        'ename' : 'Hello',
-        'job' : 'SE'
-
-    },
-    {
-        'empno' : 104,
-        'ename' : 'Hello',
-        'job' : 'SE'
-
-    },
-    {
-        'empno' : 105,
-        'ename' : 'Hello',
-        'job' : 'SE'
-
-    },
-    {
-        'empno' : 106,
-        'ename' : 'Hello',
-        'job' : 'SE'
-
-    },
-    {
-        'empno' : 107,
-        'ename' : 'Hello',
-        'job' : 'SE'
-
-    },
-    {
-        'empno' : 108,
-        'ename' : 'Hello',
-        'job' : 'SE'
-
-    },
+        {'empno': 1001, 'ename': "Aarav Sharma", 'job': 'Developer'},
+        {'empno': 1002, 'ename': "Vivaan Reddy", 'job': 'Manager'},
+        {'empno': 1003, 'ename': "Aditya Kumar", 'job': 'Tester'},
+        {'empno': 1004, 'ename': "Krishna Patel", 'job': 'Clerk'},
+        {'empno': 1005, 'ename': "Arjun Singh", 'job': 'HR'},
+        {'empno': 1006, 'ename': "Sai Kiran", 'job': 'Developer'},
+        {'empno': 1007, 'ename': "Rohit Verma", 'job': 'Manager'},
+        {'empno': 1008, 'ename': "Karthik Raj", 'job': 'Tester'},
+        {'empno': 1009, 'ename': "Manoj Kumar", 'job': 'Developer'},
+        {'empno': 1010, 'ename': "Suresh Babu", 'job': 'Clerk'},
+        {'empno': 1011, 'ename': "Nikhil Jain", 'job': 'Developer'},
+        {'empno': 1012, 'ename': "Harsha Vardhan", 'job': 'Manager'},
+        {'empno': 1013, 'ename': "Chandan Das", 'job': 'Tester'},
+        {'empno': 1014, 'ename': "Praveen Kumar", 'job': 'Developer'},
+        {'empno': 1015, 'ename': "Ramesh Gowda", 'job': 'Clerk'},
+        {'empno': 1016, 'ename': "Deepak Yadav", 'job': 'HR'},
+        {'empno': 1017, 'ename': "Vikas Gupta", 'job': 'Developer'},
+        {'empno': 1018, 'ename': "Anil Mehta", 'job': 'Manager'},
+        {'empno': 1019, 'ename': "Rahul Nair", 'job': 'Tester'},
+        {'empno': 1020, 'ename': "Ajay Sharma", 'job': 'Developer'},
+        {'empno': 1021, 'ename': "Sunil Patil", 'job': 'Clerk'},
+        {'empno': 1022, 'ename': "Kiran Rao", 'job': 'Developer'},
+        {'empno': 1023, 'ename': "Varun Shetty", 'job': 'Tester'},
+        {'empno': 1024, 'ename': "Mahesh Bhat", 'job': 'Manager'},
+        {'empno': 1025, 'ename': "Ganesh Naik", 'job': 'Developer'},
+        {'empno': 1026, 'ename': "Shiva Prasad", 'job': 'HR'},
+        {'empno': 1027, 'ename': "Ravi Teja", 'job': 'Developer'},
+        {'empno': 1028, 'ename': "Pavan Kumar", 'job': 'Tester'},
+        {'empno': 1029, 'ename': "Lokesh R", 'job': 'Clerk'},
+        {'empno': 1030, 'ename': "Sandeep Reddy", 'job': 'Manager'},
+        {'empno': 1031, 'ename': "Tejas Gowda", 'job': 'Developer'},
+        {'empno': 1032, 'ename': "Naveen Kumar", 'job': 'Tester'},
+        {'empno': 1033, 'ename': "Akash Singh", 'job': 'Developer'},
+        {'empno': 1034, 'ename': "Yogesh Patil", 'job': 'Clerk'},
+        {'empno': 1035, 'ename': "Dinesh Kumar", 'job': 'HR'},
+        {'empno': 1036, 'ename': "Suraj Nair", 'job': 'Developer'},
+        {'empno': 1037, 'ename': "Abhishek Sharma", 'job': 'Manager'},
+        {'empno': 1038, 'ename': "Tarun Gupta", 'job': 'Tester'},
+        {'empno': 1039, 'ename': "Vijay Kumar", 'job': 'Developer'},
+        {'empno': 1040, 'ename': "Kishore Babu", 'job': 'Clerk'},
+        {'empno': 1041, 'ename': "Raghavendra", 'job': 'Developer'},
+        {'empno': 1042, 'ename': "Santosh Kumar", 'job': 'Tester'},
+        {'empno': 1043, 'ename': "Imran Khan", 'job': 'Manager'},
+        {'empno': 1044, 'ename': "Asif Ali", 'job': 'Developer'},
+        {'empno': 1045, 'ename': "Salman Khan", 'job': 'HR'},
+        {'empno': 1046, 'ename': "Farhan Akhtar", 'job': 'Developer'},
+        {'empno': 1047, 'ename': "Zaid Khan", 'job': 'Tester'},
+        {'empno': 1048, 'ename': "Irfan Pathan", 'job': 'Manager'},
+        {'empno': 1049, 'ename': "Wasim Akram", 'job': 'Developer'},
+        {'empno': 1050, 'ename': "Kapil Dev", 'job': 'Clerk'}
     ]
+    
     context = {'employees' : emp_data}
     return render(request, 'employees.html', context)
+
+
+
+def all_products(request):
+    context={
+        'products' :all_products 
+    }
+
+
+    return render(request, 'product.html', context)
+
+
+file = open(r'C:\Users\ABHI\OneDrive\Desktop\DJANGO1\Twinkle\app\product.json','r')
+
+json_data = file.read()
+file.close()
+import json
+py_data = json.loads(json_data)
+
+def all_recipes(request):
+    context={
+        'recipes' : py_data['recipes']
+    }
+    return render(request, 'recipes.html', context)

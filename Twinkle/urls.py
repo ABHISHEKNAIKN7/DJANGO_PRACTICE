@@ -31,5 +31,7 @@ urlpatterns = [
     path('leap_year/<int:year>/',views.leap_year),
     path('string/<str:str>/',views.string),
     path('employees/',views.employee),
-
+    path('all_products/',views.all_products),
+    path('recipes/', views.all_recipes),
+    
 ]
