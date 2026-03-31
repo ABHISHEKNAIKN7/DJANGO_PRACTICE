@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+
     <style>
         * {
             margin: 0;
@@ -22,8 +22,6 @@
             background: linear-gradient(135deg, #ff2222, #ef5c5c);
             padding: 20px;
             text-align: center;
-            /* display: flex; */
-            /* justify-content: ; */
             color: white;
             font-size: 18px;
             font-weight: bold;
@@ -53,14 +51,12 @@
             box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
         }
 
-        /* IMAGE */
         .card img {
             width: 100%;
             height: 200px;
             object-fit: cover;
         }
 
-        /* BODY */
         .card-body {
             padding: 15px;
         }
@@ -92,7 +88,6 @@
             margin-bottom: 10px;
         }
 
-        /* TAGS */
         .tags {
             margin-top: 8px;
         }
@@ -107,7 +102,6 @@
             display: inline-block;
         }
 
-        /* BUTTON */
         .btn {
             margin-top: 10px;
             display: block;
@@ -122,72 +116,209 @@
         }
 
         .btn:hover {
-            background: #ff2222;
+            background: #e60000;
         }
-        /* .navbar{
-            display: flex;
-            justify-content: center;
-        } */
 
-        /* EMPTY */
         .empty {
             text-align: center;
             font-size: 20px;
             color: #999;
+        }
+
+        /* ===== NAVBAR UPDATED ===== */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            padding: 12px 40px;
+            border-radius: 12px;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .container-fluid {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .navbar-brand {
+            font-size: 22px;
+            font-weight: bold;
+            color: #ff2222;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .navbar-collapse {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .navbar-nav {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: #ff2222;
+        }
+
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            width: 0%;
+            height: 2px;
+            background: #ff2222;
+            left: 0;
+            bottom: -4px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            color: #ff2222;
+            font-weight: bold;
+        }
+
+        .nav-link.disabled {
+            color: #aaa;
+            pointer-events: none;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: #111;
+            color: #eee;
+            padding: 40px 20px 10px;
+            margin-top: 40px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .footer-logo {
+            color: #ff2222;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 12px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-section ul li a {
+            text-decoration: none;
+            color: #bbb;
+            font-size: 13px;
+        }
+
+        .footer-section ul li a:hover {
+            color: #ff2222;
+        }
+
+        .socials a {
+            margin-right: 10px;
+            font-size: 18px;
+            color: #bbb;
+        }
+
+        .socials a:hover {
+            color: #ff2222;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 10px;
+            border-top: 1px solid #333;
+            font-size: 13px;
+            color: #aaa;
         }
     </style>
 </head>
 
 <body>
 
-    <header>
-<h1>ZOMATO</h1>
-    </header>
-
-    <div class="container">
-
-        {% for recipe in recipes %}
-        <div class="card">
-
-            <img src="{{ recipe.image }}" alt="{{ recipe.name }}">
-
-            <div class="card-body">
-
-                <div class="title">{{ recipe.name }}</div>
-
-                <div class="info">
-                    {{ recipe.cuisine }} • {{ recipe.difficulty }}
-                </div>
-
-                <div class="rating">
-                    RATING : {{ recipe.rating }} ({{ recipe.reviewCount }})
-                </div>
-
-                <div class="meta">
-                    <span>CALORIES : {{ recipe.caloriesPerServing }} cal</span>
-                    <span>TIME : {{ recipe.prepTimeMinutes }} min</span>
-                </div>
-
-                <!-- Tags -->
-                <div class="tags">
-                    {% for tag in recipe.tags %}
-                    <span class="tag">{{ tag }}</span>
-                    {% endfor %}
-                </div>
-
-                <a href="#" class="btn">View Recipe</a>
-
-            </div>
-
-        </div>
-
-        {% empty %}
-        <div class="empty">No recipes available </div>
-        {% endfor %}
-
+<header>
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">ZOMATO</a>
+    <div class="navbar-collapse">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Features</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Pricing</a></li>
+        <li class="nav-item"><a class="nav-link disabled">Disabled</a></li>
+      </ul>
     </div>
+  </div>
+</nav>
+</header>
 
+<div class="container">
+    {% for recipe in recipes %}
+    <div class="card">
+        <img src="{{ recipe.image }}" alt="{{ recipe.name }}">
+        <div class="card-body">
+            <div class="title">{{ recipe.name }}</div>
+            <div class="info">{{ recipe.cuisine }} • {{ recipe.difficulty }}</div>
+            <div class="rating">RATING : {{ recipe.rating }} ({{ recipe.reviewCount }})</div>
+            <div class="meta">
+                <span>CALORIES : {{ recipe.caloriesPerServing }} cal</span>
+                <span>TIME : {{ recipe.prepTimeMinutes }} min</span>
+            </div>
+            <div class="tags">
+                {% for tag in recipe.tags %}
+                <span class="tag">{{ tag }}</span>
+                {% endfor %}
+            </div>
+            <a href="#" class="btn">View Recipe</a>
+        </div>
+    </div>
+    {% empty %}
+    <div class="empty">No recipes available</div>
+    {% endfor %}
+</div>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-section">
+            <h2 class="footer-logo">ZOMATO</h2>
+            <p>Discover the best food & drinks in your city.</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        © 2026 Zomato Clone | Made by Abhishek 🚀
+    </div>
+</footer>
 
 </body>
-
 </html>
+    

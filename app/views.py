@@ -184,15 +184,13 @@ def all_products(request):
     return render(request, 'product.html', context)
 
 
-file = open(r'C:\Users\ABHI\OneDrive\Desktop\DJANGO1\Twinkle\app\product.json','r')
-
-json_data = file.read()
-file.close()
 import json
-py_data = json.loads(json_data)
+from django.shortcuts import render
 
 def all_recipes(request):
-    context={
-        'recipes' : py_data['recipes']
-    }
-    return render(request, 'recipes.html', context)
+    with open(r'C:\Users\ABHI\OneDrive\Desktop\DJANGO1\Twinkle\app\product.json') as file:
+        data = json.load(file)
+
+    return render(request, 'recipes.html', {
+        'recipes': data['recipes']
+    })
