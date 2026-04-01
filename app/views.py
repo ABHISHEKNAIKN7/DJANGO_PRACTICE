@@ -194,3 +194,7 @@ def all_recipes(request):
     return render(request, 'recipes.html', {
         'recipes': data['recipes']
     })
+
+
+def homee(request):
+    return render(request, 'home.html')

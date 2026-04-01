@@ -33,5 +33,6 @@ urlpatterns = [
     path('employees/',views.employee),
     path('all_products/',views.all_products),
     path('recipes/', views.all_recipes),
+    path('homee/',views.homee)
     
 ]
